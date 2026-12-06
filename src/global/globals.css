@@ -1,0 +1,30 @@
+/**
+ * Global Styles - Main Entry Point
+ * All @import statements must come first (CSS spec requirement)
+ */
+
+/* Google Fonts — Cairo + Orbitron loaded via <link> in index.html (non-blocking) */
+/* DO NOT use @import url() here — it's render-blocking and creates waterfall */
+
+/* Design tokens - must be first */
+@import './styles/variables.css';
+
+/* Base styles (reset, typography) */
+@import './styles/base.css';
+
+/* Component styles (cards, buttons) */
+@import './styles/components.css';
+
+/* Animation keyframes and classes */
+@import './styles/animations.css';
+
+/* Utility classes (scrollbars, glass, glow) */
+@import './styles/utilities.css';
+
+/* Agent chat markdown styles (tables, code, prose overrides) */
+@import './styles/agent-markdown.css';
+
+/* Tailwind directives - must come after @import */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

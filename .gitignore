@@ -1,0 +1,128 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Production builds
+dist/
+build/
+.next/
+out/
+.nuxt/
+.vuepress/dist/
+.serverless/
+
+# Environment variables - CRITICAL: Contains secrets, API keys, tokens
+.env
+.env.local
+.env.development
+.env.production
+.env*.local
+.dev.vars
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.qoder/
+.kiro/
+.claude/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+nul
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# Vercel
+.vercel/
+
+# Supabase
+supabase/.branches
+supabase/.temp/
+supabase/.temp/nul*
+
+# Scrapling MCP source and zips
+Scrapling-main/
+*.zip
+
+# SearXNG source folder (Python codebase)
+huggingfaces-host-freeplan/
+searxng-master/
+
+# Local test scripts (may reference secrets via env vars)
+test-composio-mcp.mjs
+
+# Temp scripts folder — disposable automation utilities
+scripts/
+
+# React Doctor cache
+.react-doctor/
+
+# Bizmaster project folder
+bizmaster/
+
+# Orphan nested git repo (was a broken submodule gitlink with no .gitmodules
+# mapping — Vercel failed to fetch it and aborted the deploy). Not referenced by
+# the Vite build or the api/ functions; kept on disk but out of the parent repo.
+VYXEL-LABS/kimi-api-reverse/KimiFreeAPI/
+
+# Cloudflare Workers — deployed independently via Wrangler, never bundled into the
+# Vercel build. The api/ functions call these workers over HTTP at runtime (no
+# source imports), so the parent repo doesn't need to track them. Kept on disk.
+cloudflare-workers/
+
+# Le Memoire — graduation thesis documents, not part of the app build
+le_memoire/

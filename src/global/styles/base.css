@@ -1,0 +1,225 @@
+/**
+ * Base Styles - Reset & Typography
+ * Foundation styles for HTML elements
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/*
+ * HOVER LOOP BUG FIX:
+ * The global transition-property restriction below prevents a known hover loop bug
+ * where "transition: all" on parent containers causes sub-pixel layout recalculations
+ * that trigger rapid mouseenter/mouseleave events.
+ * 
+ * If you need custom transitions, use the .safe-transition utility class or
+ * explicitly set transition-property on your element.
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  background-color: transparent;
+  color: var(--text-main);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.875rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+code,
+pre {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--primary);
+  color: #000;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ═══ Global Autofill Suppression ═══
+ * Kill browser autofill across the entire app.
+ * Prevents white dropdown suggestions and autofill-colored backgrounds.
+ */
+
+/* Strip Chrome/Edge autofill background color override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: inherit !important;
+  background-color: transparent !important;
+  background-clip: text !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Hide Chrome's autofill credential picker button */
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-contacts-auto-fill-button {
+  visibility: hidden;
+  position: absolute;
+  right: -9999px;
+}
+
+/* Hide Chrome's password reveal toggle */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/*
+ * UTILITY CLASS: .safe-transition
+ * Use this class on elements that need restricted transitions to prevent hover loops.
+ * This replaces the global !important rule with an opt-in approach.
+ */
+.safe-transition {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform, fill, stroke, grid-template-rows;
+}
+
+/*
+ * UTILITY CLASS: .prevent-hover-loop
+ * Apply to containers that exhibit hover loop bugs (rapid mouseenter/mouseleave).
+ * Forces GPU compositing layer and restricts transitions.
+ */
+.prevent-hover-loop {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition-property: color, background-color, border-color, opacity, box-shadow, fill, stroke;
+}
+
+/* Prevent hover loops - force GPU layer for interactive elements */
+button,
+a,
+[role="button"],
+.cursor-pointer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Interactive elements should have restricted transitions */
+button,
+a,
+[role="button"],
+.cursor-pointer {
+  transition-property: color, background-color, border-color, opacity, box-shadow, fill, stroke;
+}
+
+/* Fix sub-pixel cursor flickering on small buttons */
+/* Icons inside buttons should not intercept pointer events */
+button svg,
+a svg,
+[role="button"] svg {
+  pointer-events: none;
+}
+
+/* Modern scrollbar - Global custom style */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.4);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.6);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}

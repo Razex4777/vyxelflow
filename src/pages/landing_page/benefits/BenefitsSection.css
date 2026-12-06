@@ -1,0 +1,66 @@
+/* ─── Benefits Section Styles ─────────────────────────────────────────────── */
+
+/* Hero background grid pattern */
+.benefits-hero-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 100%);
+}
+
+/* Luxury gradient text for the headline accent */
+.benefits-luxury-gradient {
+  background: linear-gradient(
+    135deg,
+    #c5f04a 0%,
+    #a8d930 25%,
+    #c5f04a 50%,
+    #d4ff60 75%,
+    #c5f04a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: benefits-shimmer 4s ease-in-out infinite;
+}
+
+@keyframes benefits-shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
+
+/* Bar chart animation base */
+.bar-animate {
+  transition: box-shadow 0.3s ease;
+}
+
+.bar-animate:hover {
+  box-shadow: 0 0 16px rgba(197, 240, 74, 0.2) !important;
+}
+
+/* Value labels float-in — now driven by CSS transition instead of GSAP */
+.bar-value-label {
+  transform: translateY(4px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Metric labels — CSS transition for opacity */
+.metric-label {
+  transition: opacity 0.5s ease 0.2s;
+}
+
+/* Hide scrollbar for the responsive chart container */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

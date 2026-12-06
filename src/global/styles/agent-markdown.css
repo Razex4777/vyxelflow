@@ -1,0 +1,651 @@
+/**
+ * Agent Markdown Styles
+ *
+ * Custom prose overrides for the AI agent chat sidebar.
+ * Handles tables, code blocks, blockquotes, lists, headings,
+ * links, horizontal rules, and text overflow within a narrow panel.
+ */
+
+/* ── Root container: text overflow fix ── */
+.agent-markdown {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ── Headings ── */
+.agent-markdown h1 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.agent-markdown h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 0.875rem;
+  margin-bottom: 0.375rem;
+  line-height: 1.4;
+}
+
+.agent-markdown h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.agent-markdown h4,
+.agent-markdown h5,
+.agent-markdown h6 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.625rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+/* ── Paragraphs ── */
+.agent-markdown p {
+  margin-top: 0.375rem;
+  margin-bottom: 0.375rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.agent-markdown p:first-child {
+  margin-top: 0;
+}
+
+.agent-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.inline-last-p > p:last-of-type {
+  display: inline;
+}
+
+/* ── Strong / Bold ── */
+.agent-markdown strong {
+  font-weight: 650;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Emphasis / Italic ── */
+.agent-markdown em {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Links ── */
+.agent-markdown a {
+  color: #60a5fa;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.15s ease;
+}
+
+.agent-markdown a:hover {
+  color: #93bbfd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Lists ── */
+.agent-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+.agent-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+.agent-markdown li {
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.agent-markdown li>ul,
+.agent-markdown li>ol {
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+}
+
+.agent-markdown li::marker {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Blockquotes ── */
+.agent-markdown blockquote {
+  border-left: 3px solid rgba(96, 165, 250, 0.5);
+  padding-left: 0.875rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+.agent-markdown blockquote p {
+  color: inherit;
+}
+
+/* ── Remove Tailwind Typography default injected backticks ── */
+.agent-markdown code::before,
+.agent-markdown code::after {
+  content: none !important;
+}
+
+/* ── Inline code ── */
+.agent-markdown :not(pre)>code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.8125rem;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  color: #e2b3ff;
+  word-break: break-all;
+}
+
+/* ── Code blocks (pre wrapper) ── */
+.agent-markdown pre {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  overflow: hidden;
+}
+
+/* ── Tables ── */
+.agent-markdown .table-wrapper {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.agent-markdown .table-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.agent-markdown .table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.agent-markdown .table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.agent-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.agent-markdown thead {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.agent-markdown thead th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.agent-markdown tbody td {
+  padding: 0.375rem 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.agent-markdown tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.agent-markdown tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Striped rows */
+.agent-markdown tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.agent-markdown tbody tr:nth-child(even):hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Horizontal rules ── */
+.agent-markdown hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Images ── */
+.agent-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Task lists (GFM) ── */
+.agent-markdown ul:has(input[type="checkbox"]) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.agent-markdown input[type="checkbox"] {
+  margin-right: 0.5rem;
+  accent-color: #60a5fa;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CODE BLOCK COMPONENT STYLES
+   ══════════════════════════════════════════════════════════════ */
+
+/* Wrapper for the entire code block (header + code) */
+.code-block-wrapper {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Header bar: language label + copy button */
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.375rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-block-language {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.code-block-copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.code-block-copy-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Inline code pill */
+.inline-code-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8125rem;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  color: #e2b3ff;
+  word-break: break-all;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STREAMING ANIMATIONS — Gemini-style gradient shimmer
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Shimmer keyframe: sweeps gradient left-to-right across text ── */
+@keyframes gemini-shimmer {
+  0% {
+    background-position-x: 100%;
+  }
+
+  100% {
+    background-position-x: 0%;
+  }
+}
+
+/* ── Streaming cursor: smooth blink with soft glow ──
+   Implemented as a ::after pseudo-element on the LAST inline leaf of the
+   markdown output (last paragraph / list item / heading / table cell).
+   This keeps the cursor flush against the final word of the streaming
+   text instead of dropping onto its own line after a block element. ── */
+@keyframes streaming-cursor-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 4px rgba(96, 165, 250, 0.4);
+  }
+
+  50% {
+    opacity: 0.15;
+    box-shadow: 0 0 0px rgba(96, 165, 250, 0);
+  }
+}
+
+/* Shared visual for the caret — used by every selector below via ::after.
+   Use the direct-child combinator (>) so the cursor only renders on the
+   LAST direct leaf of the markdown container, not on nested descendants
+   (which would produce multiple blinking cursors). Lists are handled in
+   their own block below because the cursor must land on the final <li>. */
+.agent-markdown.is-streaming > p:last-child::after,
+.agent-markdown.is-streaming > h1:last-child::after,
+.agent-markdown.is-streaming > h2:last-child::after,
+.agent-markdown.is-streaming > h3:last-child::after,
+.agent-markdown.is-streaming > h4:last-child::after,
+.agent-markdown.is-streaming > h5:last-child::after,
+.agent-markdown.is-streaming > h6:last-child::after,
+.agent-markdown.is-streaming > blockquote:last-child > p:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: #60a5fa;
+  vertical-align: text-bottom;
+  animation: streaming-cursor-blink 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* If the last child is a list, drop the cursor inside its final <li> so it
+   stays on the same line as the last bullet text rather than below the list.
+   Uses direct-child combinators to match the LTR rules above. */
+.agent-markdown.is-streaming > ul:last-child > li:last-child::after,
+.agent-markdown.is-streaming > ol:last-child > li:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: #60a5fa;
+  vertical-align: text-bottom;
+  animation: streaming-cursor-blink 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Fallback for edge cases: when the LAST child of the container is none of
+   the above (e.g. the first character of a brand-new paragraph that hasn't
+   produced any inline text yet), render a caret on the container itself. */
+.agent-markdown.is-streaming:empty::after,
+.agent-markdown.is-streaming > :last-child:empty::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: #60a5fa;
+  vertical-align: text-bottom;
+  animation: streaming-cursor-blink 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ── Gemini gradient shimmer — applied to block-level text elements ──
+   background-clip: text paints the sweeping gradient through ALL text
+   shapes, including inline descendants (strong, em, a, span, etc.).
+   The gradient: blue → purple → pink → final zinc-200 text color.
+   As the gradient sweeps, text "materializes" from colorful to final. ── */
+.streaming-shimmer p,
+.streaming-shimmer li,
+.streaming-shimmer h1,
+.streaming-shimmer h2,
+.streaming-shimmer h3,
+.streaming-shimmer h4,
+.streaming-shimmer h5,
+.streaming-shimmer h6,
+.streaming-shimmer td,
+.streaming-shimmer th {
+  background: linear-gradient(74deg,
+      #60a5fa 0%,
+      #9b8afb 9%,
+      #f472b6 20%,
+      #e4e4e7 35%,
+      #e4e4e7 100%) !important;
+  background-size: 400% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: gemini-shimmer 2s cubic-bezier(0.30, 0.00, 0.40, 1.00) infinite !important;
+}
+
+/* ── Bottom-edge soft fade mask during streaming (subtle depth) ── */
+.streaming-text-active {
+  mask-image: linear-gradient(to bottom,
+      black 0%,
+      black 85%,
+      rgba(0, 0, 0, 0.6) 95%,
+      rgba(0, 0, 0, 0.3) 100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+      black 0%,
+      black 85%,
+      rgba(0, 0, 0, 0.6) 95%,
+      rgba(0, 0, 0, 0.3) 100%);
+}
+
+/* ── Container-level transition for smooth opacity changes ── */
+.agent-markdown.is-streaming {
+  transition: opacity 0.15s ease-out;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ARABIC / RTL SUPPORT
+   Applied via .agent-rtl class on the markdown container when
+   RTL text is auto-detected per message.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Arabic font family utility ── */
+.font-arabic {
+  font-family: 'Cairo', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* ── RTL root: direction + text alignment ── */
+.agent-rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* ── RTL Headings: slightly larger line-height for Arabic diacritics ── */
+.agent-rtl h1,
+.agent-rtl h2,
+.agent-rtl h3,
+.agent-rtl h4,
+.agent-rtl h5,
+.agent-rtl h6 {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* ── RTL Paragraphs: wider line-height for Arabic readability ── */
+.agent-rtl p {
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+
+/* ── RTL Lists: flip padding from left to right ── */
+.agent-rtl ul,
+.agent-rtl ol {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+.agent-rtl li {
+  line-height: 1.75;
+}
+
+.agent-rtl li>ul,
+.agent-rtl li>ol {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+/* ── RTL Task lists (GFM checkboxes) ── */
+.agent-rtl ul:has(input[type="checkbox"]) {
+  padding-right: 0;
+}
+
+.agent-rtl input[type="checkbox"] {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+/* ── RTL Blockquotes: border flips to right side ── */
+.agent-rtl blockquote {
+  border-left: none;
+  border-right: 3px solid rgba(96, 165, 250, 0.5);
+  padding-left: 0;
+  padding-right: 0.875rem;
+}
+
+/* ── RTL Tables: align headers right ── */
+.agent-rtl thead th {
+  text-align: right;
+}
+
+.agent-rtl tbody td {
+  text-align: right;
+}
+
+/* ── RTL Inline code: keep LTR for code content ── */
+.agent-rtl :not(pre)>code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ── RTL Code blocks: always LTR (code is never RTL) ── */
+.agent-rtl pre {
+  direction: ltr;
+  text-align: left;
+}
+
+/* ── RTL Links: keep text-align inherited ── */
+.agent-rtl a {
+  word-break: break-word;
+}
+
+/* ── RTL Streaming cursor: flip margin on ::after leaves ──
+   Mirror the LTR direct-child combinators so specificity matches and the
+   margin flip actually applies. Includes the :empty fallback selectors that
+   mirror the LTR empty-container rules so the cursor uses margin-right (not
+   margin-left) even when a container element has no text content yet. */
+.agent-rtl.agent-markdown.is-streaming > p:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h1:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h2:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h3:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h4:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h5:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > h6:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > blockquote:last-child > p:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > ul:last-child > li:last-child::after,
+.agent-rtl.agent-markdown.is-streaming > ol:last-child > li:last-child::after,
+/* RTL empty-container fallbacks — mirror the LTR :empty rules */
+.agent-rtl.agent-markdown.is-streaming:empty::after,
+.agent-rtl.agent-markdown.is-streaming > :last-child:empty::after {
+  margin-left: 0;
+  margin-right: 2px;
+}
+
+/* ── RTL Streaming shimmer: sweep right-to-left ── */
+.agent-rtl.streaming-shimmer p,
+.agent-rtl.streaming-shimmer li,
+.agent-rtl.streaming-shimmer h1,
+.agent-rtl.streaming-shimmer h2,
+.agent-rtl.streaming-shimmer h3,
+.agent-rtl.streaming-shimmer h4,
+.agent-rtl.streaming-shimmer h5,
+.agent-rtl.streaming-shimmer h6,
+.agent-rtl.streaming-shimmer td,
+.agent-rtl.streaming-shimmer th {
+  animation-direction: reverse !important;
+}
+
+/* ── RTL Strong/Bold: slightly heavier for Arabic ── */
+.agent-rtl strong {
+  font-weight: 700;
+}
+
+/* ── User message RTL: text direction only, no font override ── */
+.user-bubble-rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+  line-height: 1.85;
+}
+
+/* ── Agent input RTL: live direction switch while typing ── */
+.agent-input-rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   REASONING BLOCK MARKDOWN OVERRIDES
+   Slightly muted styling for AI reasoning/thinking content.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Reasoning text: dimmed, smaller — secondary to the main response ── */
+.reasoning-markdown p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.reasoning-markdown li {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8125rem;
+}
+
+.reasoning-markdown strong {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Reasoning RTL: wider line-height for Arabic thinking text ── */
+.reasoning-markdown.agent-rtl p {
+  line-height: 2;
+  font-size: 0.875rem;
+}
+
+.reasoning-markdown.agent-rtl li {
+  line-height: 1.9;
+  font-size: 0.875rem;
+}

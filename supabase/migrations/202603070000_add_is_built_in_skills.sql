@@ -1,0 +1,6 @@
+-- SUPERSEDED by 'add_is_built_in_and_jsonb_description' migration.
+-- This file is kept for reference but was NOT applied.
+-- The actual migration:
+--   1. Added is_built_in boolean column
+--   2. Converted description from text → jsonb (file_manifest format)
+--   3. Seeded built-in skills (vyxel-tools, browser-pilot)

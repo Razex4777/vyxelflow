@@ -1,0 +1,258 @@
+/**
+ * Utility Styles
+ * Scrollbar, layout, and misc utilities
+ */
+
+/* ========================================
+   SCROLLBAR UTILITIES
+   ======================================== */
+
+/* Thin scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hidden scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom styled scrollbar - Teal/Blue theme */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.35) transparent;
+  overflow-y: auto;
+  /* Standard overflow for cross-browser compatibility */
+}
+
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.4), rgba(20, 184, 166, 0.35));
+  border-radius: 3px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.6), rgba(20, 184, 166, 0.5));
+}
+
+.scrollbar-custom::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Glow scrollbar variant */
+.scrollbar-glow {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.5) transparent;
+}
+
+.scrollbar-glow::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-glow::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-glow::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.scrollbar-glow::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Notification tabs horizontal scrollbar — thin, lime accent */
+.notification-tabs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 240, 74, 0.25) transparent;
+}
+
+.notification-tabs-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.notification-tabs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notification-tabs-scroll::-webkit-scrollbar-thumb {
+  background: rgba(197, 240, 74, 0.2);
+  border-radius: 3px;
+}
+
+.notification-tabs-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 240, 74, 0.4);
+}
+
+/* ========================================
+   GRADIENT BACKGROUNDS
+   ======================================== */
+.bg-gradient-dashboard {
+  background: linear-gradient(180deg, var(--bg-dashboard-start) 35%, var(--bg-dashboard-end) 89%);
+}
+
+.bg-gradient-sidebar {
+  background: linear-gradient(180deg, var(--bg-sidebar-start) 35%, var(--bg-sidebar-end) 89%);
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--bg-elevated) 0%, var(--bg-main) 70%);
+}
+
+/* ========================================
+   GLASS EFFECTS
+   ======================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-heavy {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ========================================
+   GLOW EFFECTS
+   ======================================== */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 20px rgba(var(--secondary-rgb), 0.3);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.5);
+}
+
+/* ========================================
+   TRANSITION UTILITIES
+   ======================================== */
+/* FIXED: Changed from 'all' to specific properties to prevent hover loops */
+.transition-fast {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--transition-fast);
+  transition-timing-function: ease-out;
+}
+
+.transition-base {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--transition-base);
+  transition-timing-function: ease-out;
+}
+
+.transition-smooth {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--transition-smooth);
+  transition-timing-function: ease-out;
+}
+
+.transition-spring {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--transition-spring);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.transition-slow {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--transition-slow);
+  transition-timing-function: ease-out;
+}
+
+/* ========================================
+   HOVER EFFECTS
+   ======================================== */
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========================================
+   AUTOFILL OVERRIDES
+   ======================================== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-main) inset !important;
+  -webkit-text-fill-color: var(--text-main) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* ========================================
+   REASONING BLOCK SCROLLBAR
+   Thin, near-invisible scrollbar that picks up the violet accent
+   used by the reasoning header. Matches the "modern AI chat" look —
+   visible only on hover, never feels heavy.
+   ======================================== */
+
+.reasoning-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
+  scroll-behavior: smooth;
+  /* Stop scroll chaining into the message list when reaching either edge. */
+  overscroll-behavior: contain;
+}
+
+.reasoning-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reasoning-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.reasoning-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.18);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.15s ease;
+}
+
+.reasoning-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.35);
+  background-clip: padding-box;
+}
+
+.reasoning-scrollbar::-webkit-scrollbar-thumb:active {
+  background: rgba(167, 139, 250, 0.55);
+  background-clip: padding-box;
+}

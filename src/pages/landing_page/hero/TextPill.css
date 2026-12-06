@@ -1,0 +1,44 @@
+/* ─── TextPill Capsule ─── */
+
+.text-pill-capsule {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid rgba(96, 165, 250, 0.6);
+  box-shadow: 0 0 18px rgba(96, 165, 250, 0.15), inset 0 0 8px rgba(96, 165, 250, 0.08);
+  vertical-align: middle;
+
+  /* Size relative to the surrounding font — key for inline harmony */
+  width: 3.2em;
+  height: 1.15em;
+}
+
+.text-pill-image {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Subtle shimmer on the border to make it feel alive */
+@keyframes pillBorderShimmer {
+  0%, 100% {
+    border-color: rgba(96, 165, 250, 0.5);
+    box-shadow: 0 0 14px rgba(96, 165, 250, 0.12), inset 0 0 6px rgba(96, 165, 250, 0.06);
+  }
+  50% {
+    border-color: rgba(96, 165, 250, 0.8);
+    box-shadow: 0 0 22px rgba(96, 165, 250, 0.25), inset 0 0 10px rgba(96, 165, 250, 0.12);
+  }
+}
+
+.text-pill-capsule {
+  animation: pillBorderShimmer 3s ease-in-out infinite;
+}
+
+/* ─── Responsive sizing ─── */
+@media (max-width: 640px) {
+  .text-pill-capsule {
+    width: 2.6em;
+    height: 1.1em;
+  }
+}

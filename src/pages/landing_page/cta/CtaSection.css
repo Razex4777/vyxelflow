@@ -1,0 +1,35 @@
+/* ─── CTA Section — Premium Effects ─────────────────────────────────────────── */
+
+/* Card outer glow & shadow */
+.cta-card-wrapper {
+  box-shadow:
+    0 0 0 1px rgba(196, 245, 0, 0.04),
+    0 20px 50px -12px rgba(0, 0, 0, 0.5),
+    0 8px 20px -6px rgba(196, 245, 0, 0.06);
+  transition: box-shadow 0.4s ease;
+}
+.cta-card-wrapper:hover {
+  box-shadow:
+    0 0 0 1px rgba(196, 245, 0, 0.08),
+    0 24px 60px -12px rgba(0, 0, 0, 0.55),
+    0 12px 30px -6px rgba(196, 245, 0, 0.1);
+}
+
+/* Title shimmer — moving gradient highlight */
+.cta-title-shimmer {
+  background-size: 200% 100%;
+  animation: ctaShimmer 4s ease-in-out infinite;
+}
+@keyframes ctaShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Right Panel Diagonal Overlap */
+@media (min-width: 768px) {
+  .cta-right-panel {
+    margin-left: -50px;
+    padding-left: calc(2rem + 50px);
+    clip-path: polygon(50px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}

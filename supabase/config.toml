@@ -1,0 +1,5 @@
+[functions.anticipatory-soul]
+verify_jwt = false
+
+[functions.newsletter-subscribe]
+verify_jwt = false

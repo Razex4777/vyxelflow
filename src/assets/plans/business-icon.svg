@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="biz-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="biz-shine" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="biz-glow">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Diamond shape -->
+  <polygon points="12,1 22,12 12,23 2,12" fill="url(#biz-grad)" filter="url(#biz-glow)" opacity="0.95"/>
+  <!-- Inner facet lines -->
+  <polygon points="12,1 17,12 12,23 7,12" fill="white" opacity="0.08"/>
+  <line x1="12" y1="1" x2="22" y2="12" stroke="white" stroke-width="0.3" opacity="0.3"/>
+  <line x1="12" y1="1" x2="2" y2="12" stroke="white" stroke-width="0.3" opacity="0.3"/>
+  <line x1="12" y1="23" x2="22" y2="12" stroke="white" stroke-width="0.3" opacity="0.2"/>
+  <line x1="12" y1="23" x2="2" y2="12" stroke="white" stroke-width="0.3" opacity="0.2"/>
+  <line x1="2" y1="12" x2="22" y2="12" stroke="white" stroke-width="0.3" opacity="0.25"/>
+  <!-- Shine highlight -->
+  <polygon points="12,1 7,12 12,12" fill="url(#biz-shine)"/>
+  <!-- Center sparkle -->
+  <circle cx="12" cy="12" r="1" fill="white" opacity="0.5"/>
+</svg>

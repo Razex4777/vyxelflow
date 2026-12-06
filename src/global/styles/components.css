@@ -1,0 +1,324 @@
+/**
+ * Component Styles
+ * Reusable component classes
+ */
+
+/* ========================================
+   CARD STYLES
+   ======================================== */
+.glass-card {
+  background: rgba(var(--bg-surface-rgb), 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  transition-property: background-color, border-color, transform, box-shadow;
+  transition-duration: var(--transition-smooth);
+}
+
+.card-hover:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary-glow), transparent, var(--secondary-muted));
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   TEXT UTILITIES
+   ======================================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: var(--transition-smooth);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+.btn-teal {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-hover));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(var(--secondary-rgb), 0.3);
+}
+
+.btn-teal:hover {
+  box-shadow: 0 4px 16px rgba(var(--secondary-rgb), 0.4);
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   INPUT STYLES
+   ======================================== */
+.input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--transition-smooth);
+}
+
+.input:hover {
+  border-color: var(--border-hover);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--glow-primary);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   BADGE STYLES
+   ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  background: var(--primary-muted);
+  color: var(--primary);
+}
+
+.badge-success {
+  background: rgba(var(--success-rgb), 0.15);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: rgba(var(--warning-rgb), 0.15);
+  color: var(--warning);
+}
+
+.badge-error {
+  background: rgba(var(--error-rgb), 0.15);
+  color: var(--error);
+}
+
+/* ========================================
+   MCP GLOW CARD
+   Yellow ambient glow — no border ring
+   ======================================== */
+.mcp-glow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* Blurred yellow glow aura (always subtly visible) */
+.mcp-glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 50% 80%,
+      var(--glow-from, #eab308) 0%,
+      var(--glow-to, #f59e0b) 50%,
+      transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  filter: blur(24px);
+  opacity: 0.15;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hover: intensify glow */
+.mcp-glow-card:hover::after {
+  opacity: 0.45;
+  filter: blur(32px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ========================================
+   KB TOOLTIP — global reusable hover tooltip
+   KB Design System: bg-[#0a0b0d], #c5f04a accent, z-[9999]
+   Usage: <span class="kb-tooltip">Text</span> inside a .group element
+   ======================================== */
+.kb-tooltip {
+  pointer-events: none;
+  position: absolute;
+  z-index: 9999;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 10px;
+  font-weight: 500;
+  background: #0a0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Position variants */
+.kb-tooltip-bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+}
+.kb-tooltip-top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0.5rem;
+}
+.kb-tooltip-left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 0.5rem;
+}
+.kb-tooltip-right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0.5rem;
+}
+
+/* Show on group hover (default .group — also works for named groups
+   like group/phone, group/director etc. because we add `group` alongside) */
+.group:hover .kb-tooltip,
+.group:focus-within .kb-tooltip {
+  opacity: 1;
+}

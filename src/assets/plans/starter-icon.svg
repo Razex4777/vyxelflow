@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="starter-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 22c-1.5-2-3-4.5-3-7a3 3 0 0 1 6 0c0 2.5-1.5 5-3 7Z" fill="url(#starter-grad)" opacity="0.9"/>
+  <path d="M12 22c-1.5-2-3-4.5-3-7a3 3 0 0 1 6 0c0 2.5-1.5 5-3 7Z" fill="none" stroke="#fbbf24" stroke-width="0.5" opacity="0.5"/>
+  <path d="M10 15.5c-1.2-1-2.5-1-3.5-.2" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M14 15.5c1.2-1 2.5-1 3.5-.2" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="12" cy="12" r="1.2" fill="#fbbf24" opacity="0.4"/>
+  <line x1="12" y1="2" x2="12" y2="5" stroke="#fbbf24" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+  <line x1="5" y1="5" x2="7" y2="7" stroke="#fbbf24" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+  <line x1="19" y1="5" x2="17" y2="7" stroke="#fbbf24" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+</svg>
